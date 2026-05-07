@@ -1,0 +1,57 @@
+@startuml use_case_diagram
+left to right direction
+skinparam packageStyle rectangle
+
+' Acteurs (This generates the stick figures)
+actor "Médecin /\nAnalyste" as Med
+actor "Administrateur" as Admin
+actor "LLM\nService" as LLM
+
+' Frontière du système
+rectangle "System: BI & AI diagnostic platform" {
+  
+  usecase "S'authentifier" as UC1 #483D8B
+  
+  usecase "Consulter tableau de bord" as UC2 #176853
+  usecase "Filtrer par service / test" as UC3 #176853
+  usecase "Voir historique patient" as UC4 #176853
+  usecase "Exporter rapport" as UC5 #176853
+  
+  usecase "Interroger l'assistant LLM" as UC6 #1C4E80
+  usecase "Recevoir synthèse textuelle" as UC7 #1C4E80
+  
+  usecase "Gérer utilisateurs" as UC8 #6B4200
+  usecase "Importer données CSV" as UC9 #6B4200
+  usecase "Configurer pipeline ETL" as UC10 #6B4200
+  usecase "Pseudonymiser données" as UC11 #6B4200
+
+  usecase "Valider session JWT" as INC1 #702E20
+  usecase "Anonymiser agrégats" as INC2 #702E20
+  usecase "Appeler API LLM" as INC3 #702E20
+  usecase "Détecter doublons" as INC4 #702E20
+}
+
+' Connexions Acteurs -> Cas d'utilisation
+Med -- UC1
+Med -- UC2
+Med -- UC3
+Med -- UC4
+Med -- UC5
+Med -- UC6
+Med -- UC7
+
+Admin -- UC1
+Admin -- UC8
+Admin -- UC9
+Admin -- UC10
+Admin -- UC11
+
+INC3 -- LLM
+
+' Relations Include
+UC4 ..> INC1 : <<include>>
+UC6 ..> INC2 : <<include>>
+UC7 ..> INC3 : <<include>>
+UC9 ..> INC4 : <<include>>
+
+@enduml

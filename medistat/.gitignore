@@ -42,3 +42,5 @@ next-env.d.ts
 
 # Docker
 mysql_data/
+
+/app/generated/prisma

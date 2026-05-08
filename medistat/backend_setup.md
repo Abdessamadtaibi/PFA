@@ -529,7 +529,7 @@ model DwFactAnalysisResult {
 Créer les tables :
 
 ```bash
-npx prisma migrate dev --name init
+npx prisma db push
 ```
 
 Générer Prisma Client :

@@ -1,0 +1,156 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum Role {
+  MEDECIN
+  ADMIN
+}
+
+enum Sex {
+  M
+  F
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String?   @unique
+  emailVerified DateTime?
+  image         String?
+
+  role          Role      @default(MEDECIN)
+  specialty     String?
+  phone         String?
+
+  accounts      Account[]
+  sessions      Session[]
+
+  patients      Patient[]
+  analysisResults AnalysisResult[]
+
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@map("users")
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+model VerificationToken {
+  identifier String
+  token      String
+  expires    DateTime
+
+  @@unique([identifier, token])
+  @@map("verification_tokens")
+}
+
+/**
+ * Application tables
+ */
+
+model Patient {
+  id                String   @id @default(cuid())
+
+  doctorId          String
+  doctor            User     @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+
+  externalPatientId String   // Equivalent numorden: U124355, S080302...
+  fullName          String?
+  sex               Sex
+  age               Int
+
+  phone             String?
+  address           String?
+  notes             String?
+
+  analysisResults   AnalysisResult[]
+
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@unique([doctorId, externalPatientId])
+  @@index([doctorId])
+  @@index([sex])
+  @@index([age])
+  @@map("patients")
+}
+
+model AnalysisResult {
+  id             String   @id @default(cuid())
+
+  doctorId       String
+  doctor         User     @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+
+  patientId      String
+  patient        Patient  @relation(fields: [patientId], references: [id], onDelete: Cascade)
+
+  testName       String
+  resultValue    Decimal  @db.Decimal(15, 6)
+
+  service        String?
+  pole           String?
+
+  resultDate     DateTime
+
+  isAberrant     Boolean  @default(false)
+
+  year           Int
+  month          Int
+  quarter        String
+  ageGroup       String
+
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([doctorId])
+  @@index([patientId])
+  @@index([testName])
+  @@index([resultDate])
+  @@index([year, month])
+  @@index([isAberrant])
+  @@map("analysis_results")
+}
+

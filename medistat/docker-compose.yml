@@ -6,6 +6,7 @@ services:
     container_name: nextjs-app
     ports:
       - "3000:3000"
+      - "5555:5555"
     environment:
       - DATABASE_URL=mysql://${BACKEND_USER}:${BACKEND_PASSWORD}@db_backend:3306/${BACKEND_DB}
       - DATAWAREHOUSE_URL=mysql://${WAREHOUSE_USER}:${WAREHOUSE_PASSWORD}@db_warehouse:3306/${WAREHOUSE_DB}

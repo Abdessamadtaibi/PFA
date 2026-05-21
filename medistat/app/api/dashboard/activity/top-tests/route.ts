@@ -8,7 +8,7 @@ export async function GET() {
         const {session, error} = await requireMedecin();
         if (error) return error;
 
-        const [rows] = await dwPool.query(`SELECT * FROM dw.v_top_tests ORDER BY nb_resultats DESC LIMIT 20;`);
+        const [rows] = await dwPool.query(`SELECT * FROM dw.v_top_tests ORDER BY nb_resultats DESC LIMIT 15;`);
         return success(rows)
     } catch(err){
         console.log("KPI Fetch Error: ",err);

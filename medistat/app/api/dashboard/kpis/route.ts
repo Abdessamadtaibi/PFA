@@ -1,6 +1,7 @@
 import {success, error, handleApiError} from "@/lib/api-response";
 import dwPool from "@/lib/dw-client"
 import {requireMedecin} from "@/lib/auth-guard";
+import {getCache, setCache} from "@/lib/server-cache"
 
 export async function GET() {
     try {

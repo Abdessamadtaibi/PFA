@@ -41,20 +41,42 @@ export async function PATCH(req: Request, {params}: Params){
         const {patientId} = await params;
         const {session, error : authError} = await requireMedecin();
         if (authError) return authError;
+
         const body = await req.json();
-        const data = createPatientSchema.parse(body)
-        const patient = await prisma.patient.updateMany({
-            where : {
-                id : patientId,
-                doctorId : session!.user.id,
+        console.log(`[PATCH /api/patients/${patientId}] Payload received:`, JSON.stringify(body));
+
+        // Parse and validate using the patient schema
+        const data = createPatientSchema.parse(body);
+
+        // Check if the patient exists and belongs to this doctor
+        const existingPatient = await prisma.patient.findFirst({
+            where: {
+                id: patientId,
+                doctorId: session!.user.id,
+            }
+        });
+
+        if (!existingPatient) {
+            console.warn(`[PATCH /api/patients/${patientId}] Patient not found or does not belong to doctor ${session!.user.id}`);
+            return error("Patient non trouvé ou accès refusé", 404);
+        }
+
+        // Perform the update
+        const patient = await prisma.patient.update({
+            where: {
+                id: patientId,
             },
             data,
         });
+
+        console.log(`[PATCH /api/patients/${patientId}] Successfully updated patient:`, patient.id);
         return success(patient);
-    } catch (err) {
+    } catch (err: any) {
+        console.error(`[PATCH /api/patients] Error updating patient:`, err);
         return handleApiError(err);
     }
 }
+
 
 export async function DELETE(_: Request, {params}: Params){
     try {

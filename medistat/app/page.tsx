@@ -7,14 +7,12 @@ import Footer from "@/components/footer";
 
 export default function Home() {
   return (
-      <>
+      <div className="landing-page">
           <Navbar/>
           <Hero/>
           <MissionSection/>
           <PerimetreSection/>
           <Footer/>
-
-      </>
-
+      </div>
   );
 }

@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState } from "react"
+import React, { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { toast } from "sonner"
 import {
@@ -25,6 +25,7 @@ import {
 
 export function AddPatientModal({ children }: { children: React.ReactNode }) {
     const router = useRouter()
+    const [mounted, setMounted] = useState(false)
     const [open, setOpen] = useState(false)
     const [loading, setLoading] = useState(false)
     const [formData, setFormData] = useState({
@@ -36,6 +37,10 @@ export function AddPatientModal({ children }: { children: React.ReactNode }) {
         address: "",
         notes: "",
     })
+
+    useEffect(() => {
+        setMounted(true)
+    }, [])
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target
@@ -49,7 +54,6 @@ export function AddPatientModal({ children }: { children: React.ReactNode }) {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault()
 
-        // Validation basique côté client
         if (!formData.externalPatientId.trim()) {
             toast.error("L'identifiant du patient est requis.")
             return
@@ -66,7 +70,7 @@ export function AddPatientModal({ children }: { children: React.ReactNode }) {
         try {
             const res = await fetch("/api/patients", {
                 method: "POST",
-                headers:{
+                headers: {
                     "Content-Type": "application/json",
                 },
                 body: JSON.stringify({
@@ -100,13 +104,17 @@ export function AddPatientModal({ children }: { children: React.ReactNode }) {
                 notes: "",
             })
 
-            // Rafraîchit les données de la page courante (dashboard) sans perte d'état client
+            // Rafraîchit les données de la page courante sans perte d'état client
             router.refresh()
         } catch (error: any) {
             toast.error(error.message || "Erreur lors de l'ajout du patient.")
         } finally {
             setLoading(false)
         }
+    }
+
+    if (!mounted) {
+        return <>{children}</>
     }
 
     return (
@@ -133,7 +141,7 @@ export function AddPatientModal({ children }: { children: React.ReactNode }) {
                             required
                         />
                     </div>
-
+                    
                     <div className="space-y-1.5">
                         <Label htmlFor="fullName">Nom Complet</Label>
                         <Input
@@ -158,7 +166,7 @@ export function AddPatientModal({ children }: { children: React.ReactNode }) {
                                 </SelectContent>
                             </Select>
                         </div>
-
+                        
                         <div className="space-y-1.5">
                             <Label htmlFor="age">Âge *</Label>
                             <Input
@@ -213,7 +221,7 @@ export function AddPatientModal({ children }: { children: React.ReactNode }) {
                         <Button type="button" variant="outline" onClick={() => setOpen(false)} disabled={loading}>
                             Annuler
                         </Button>
-                        <Button type="submit" disabled={loading}>
+                        <Button type="submit" disabled={loading} className="bg-primary hover:bg-primary-700 active:bg-primary-800 transition-all duration-200 cursor-pointer">
                             {loading ? "Enregistrement..." : "Ajouter le patient"}
                         </Button>
                     </DialogFooter>

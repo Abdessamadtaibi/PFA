@@ -17,11 +17,11 @@ import type { TopTests } from "@/lib/activity"
 const chartConfig = {
     nb_resultats: {
         label: "Résultats",
-        color: "var(--primary)",
+        color: "var(--primary-700)",
     },
     nb_aberrants: {
         label: "Aberrants",
-        color: "hsl(var(--chart-2))",
+        color: "var(--primary-400)",
     },
 } satisfies ChartConfig
 

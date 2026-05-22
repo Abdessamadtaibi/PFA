@@ -26,11 +26,11 @@ import type { Demographics } from "@/lib/activity"
 const chartConfig = {
     F_resultats: {
         label: "Femme",
-        color: "var(--primary)",
+        color: "var(--primary-700)",
     },
     M_resultats: {
         label: "Homme",
-        color: "hsl(var(--chart-2))",
+        color: "var(--primary-400)",
     },
 } satisfies ChartConfig
 

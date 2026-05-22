@@ -11,7 +11,7 @@ export function SiteHeader() {
                     orientation="vertical"
                     className="mx-2 data-[orientation=vertical]:h-8"
                 />
-                <h1 className="text-sm font-medium" style={{fontSize:"1rem"}}>Documents</h1>
+                <h1 className="text-sm font-medium" style={{fontSize:"1rem"}}>Dashboard</h1>
             </div>
         </header>
     )

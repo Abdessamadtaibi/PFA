@@ -27,9 +27,9 @@ export function LoginForm({
                   style={{ padding: "2rem" }}
             >
                 <CardHeader className="text-center">
-                    <CardTitle className="text-xl">Welcome back</CardTitle>
+                    <CardTitle className="text-xl">Ravi de vous revoir</CardTitle>
                     <CardDescription>
-                        Login with your Google account
+                        Connectez-vous avec votre compte Google
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -50,7 +50,7 @@ export function LoginForm({
                                             fill="currentColor"
                                         />
                                     </svg>
-                                    Login with Google
+                                    Se connecter avec Google
                                 </Button>
 
                             </Field>
@@ -60,8 +60,8 @@ export function LoginForm({
                 </CardContent>
             </Card>
             <FieldDescription className="text-sm px-6 text-center text-gray-400 ">
-                By clicking continue, you agree to our <a href="#">Terms of Service</a>{" "}
-                and <a href="#">Privacy Policy</a>.
+                En cliquant sur continuer, vous acceptez nos <a href="#">Conditions d'utilisation</a>{" "}
+                et notre <a href="#">Politique de confidentialité</a>.
             </FieldDescription>
         </div>
     )

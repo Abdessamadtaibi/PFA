@@ -31,30 +31,35 @@ import {
 } from "@/components/ui/sidebar"
 
 const data = {
-    navMain: [
+    clinical: [
         {
-            title: "Activity",
+            title: "Mes patients",
+            url: "/dashboard/patients",
+            icon: IconUsers,
+        },
+        {
+            title: "Assistant IA",
+            url: "/dashboard/assistant",
+            icon: IconFileAi,
+        },
+    ],
+    warehouse: [
+        {
+            title: "Activité",
             url: "/dashboard",
             icon: IconListDetails,
         },
         {
             title: "Services",
-            url: "/dachboard/services",
+            url: "/dashboard/services",
             icon: IconChartBar,
         },
         {
             title: "Tests",
-            url: "/dachboard/tests",
+            url: "/dashboard/tests",
             icon: IconFolder,
         },
-        {
-            title: "Mes patients",
-            url: "/dachboard/patients",
-            icon: IconUsers,
-        },
     ],
-
-
 }
 
 interface User {
@@ -65,15 +70,16 @@ interface User {
 
 export function AppSidebar({ userData, ...props }: { userData: User } & React.ComponentProps<typeof Sidebar>) {
     return (
-        <Sidebar collapsible="offcanvas" {...props} style={{padding:"1.5rem 0.75rem"}}>
+        <Sidebar collapsible="offcanvas" {...props}>
             <SidebarHeader>
                 <SidebarMenu>
                     <SidebarMenuItem>
                         <SidebarMenuButton
                             asChild
-                            className="data-[slot=sidebar-menu-button]:p-1.5!"
+                            className="data-[slot=sidebar-menu-button]:p-1.5! h-10 flex items-center gap-2"
                         >
-                            <a href="/">
+                            <a href="/" className="flex items-center gap-2">
+                                <img src="/images/logo4.png" alt="Logo" className="w-6 h-6 object-contain" />
                                 <span className="text-base font-semibold">MediStat</span>
                             </a>
                         </SidebarMenuButton>
@@ -81,7 +87,7 @@ export function AppSidebar({ userData, ...props }: { userData: User } & React.Co
                 </SidebarMenu>
             </SidebarHeader>
             <SidebarContent>
-                <NavMain items={data.navMain} />
+                <NavMain clinicalItems={data.clinical} warehouseItems={data.warehouse} />
             </SidebarContent>
             <SidebarFooter >
                 <NavUser user={userData}  />

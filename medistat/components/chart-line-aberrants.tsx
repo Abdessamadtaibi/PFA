@@ -16,11 +16,11 @@ import {
 import type { AberrantTrend } from "@/lib/activity"
 
 const poleColors = [
-    "var(--chart-1)",
-    "var(--chart-2)",
-    "var(--chart-3)",
-    "var(--chart-4)",
-    "var(--chart-5)",
+    "var(--primary-700)",
+    "var(--primary-500)",
+    "var(--primary-400)",
+    "var(--primary-600)",
+    "var(--primary-800)",
 ]
 
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]

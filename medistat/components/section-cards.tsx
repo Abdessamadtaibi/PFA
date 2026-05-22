@@ -1,3 +1,6 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { IconTrendingDown, IconTrendingUp } from "@tabler/icons-react";
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -8,6 +11,11 @@ interface KpiCard {
 }
 
 export function SectionCards({ data }: { data: KpiCard[] }) {
+    const pathname = usePathname();
+
+    if (pathname === "/dashboard/assistant" || pathname === "/dashboard/patients") {
+        return null;
+    }
 
     return (
         <div className="grid grid-cols-1 gap-4 *:data-[slot=card]:bg-gradient-to-t *:data-[slot=card]:from-primary/5 *:data-[slot=card]:to-card *:data-[slot=card]:shadow-xs @xl/main:grid-cols-2 @5xl/main:grid-cols-4 dark:*:data-[slot=card]:bg-card">

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 export default function HeroSection() {
@@ -74,7 +75,7 @@ export default function HeroSection() {
                     {/* CTA Buttons */}
                     <div className="flex flex-wrap items-center gap-4 mt-8">
                         {/* Primary */}
-                        <a
+                        <Link
                             href="/dashboard"
                             style={{
                                 display: "inline-flex",
@@ -100,7 +101,7 @@ export default function HeroSection() {
                             }}
                         >
                             Explorer le Dashboard
-                        </a>
+                        </Link>
 
                         {/* Secondary ghost */}
                         <a
